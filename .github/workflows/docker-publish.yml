@@ -26,7 +26,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: jtupayac/nsrd-ui
+          images: jtupayac/smartgiscavp
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=raw,value=1.2,enable={{is_default_branch}}
@@ -36,8 +36,8 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v5
         with:
-          context: ./nsrd_ui
-          file: ./nsrd_ui/Dockerfile
+          context: ./smartgiscavp
+          file: ./smartgiscavp/Dockerfile
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
